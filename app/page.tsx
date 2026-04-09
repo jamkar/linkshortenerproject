@@ -1,14 +1,69 @@
 import { auth } from "@clerk/nextjs/server";
-import { redirect } from "next/navigation";
 import { SignInButton, SignUpButton } from "@clerk/nextjs";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Link2, BarChart3, Zap, ShieldCheck, MousePointerClick, Globe } from "lucide-react";
+import { getLinksForUser } from "@/data/links";
 
 export default async function Home() {
   const { userId } = await auth();
-  if (userId) redirect("/dashboard");
+  if (userId) {
+    const links = await getLinksForUser(userId);
+
+    return (
+      <div className="flex flex-1 justify-center px-6 py-10 md:py-14">
+        <div className="w-full max-w-4xl space-y-6">
+          <div className="space-y-2">
+            <Badge variant="secondary">Your links</Badge>
+            <h1 className="text-3xl font-semibold tracking-tight">Your shortened links</h1>
+            <p className="text-muted-foreground">
+              Manage and review links you have already created.
+            </p>
+          </div>
+
+          {links.length === 0 ? (
+            <Card>
+              <CardHeader>
+                <CardTitle>No links yet</CardTitle>
+                <CardDescription>
+                  You have not created any shortened links yet.
+                </CardDescription>
+              </CardHeader>
+            </Card>
+          ) : (
+            <div className="space-y-3">
+              {links.map((link) => (
+                <Card key={link.id}>
+                  <CardHeader className="space-y-3">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Badge variant="secondary">/{link.shortCode}</Badge>
+                      <p className="text-sm text-muted-foreground">
+                        {link.createdAt
+                          ? new Intl.DateTimeFormat("en-US", {
+                              dateStyle: "medium",
+                              timeStyle: "short",
+                            }).format(link.createdAt)
+                          : "Created recently"}
+                      </p>
+                    </div>
+                    <a
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm text-primary underline-offset-4 hover:underline break-all"
+                    >
+                      {link.url}
+                    </a>
+                  </CardHeader>
+                </Card>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col flex-1">

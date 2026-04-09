@@ -1,3 +1,8 @@
+----
+description: Read this before working on any authentication-related code. It contains important rules and guidelines for how auth should be implemented in this project.
+----
+
+
 # Authentication — Clerk
 
 All authentication in this project is handled exclusively by **Clerk**. No other auth methods, libraries, or custom implementations should ever be used.

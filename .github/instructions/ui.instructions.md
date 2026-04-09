@@ -1,3 +1,8 @@
+----
+description: Read this before working on UI components. It contains important rules and guidelines for using shadcn/ui in this project.
+----
+
+
 # UI Components — shadcn/ui
 
 All UI elements in this project use [shadcn/ui](https://ui.shadcn.com). This is non-negotiable.
